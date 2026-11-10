@@ -1,9 +1,23 @@
 import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-import siteConfiguration from './.figma/make/site.json'
+const siteConfiguration: FigmaSiteConfiguration = (() => {
+  const configPath = fileURLToPath(new URL('./.figma/make/site.json', import.meta.url))
+
+  if (!existsSync(configPath)) {
+    return {}
+  }
+
+  try {
+    return JSON.parse(readFileSync(configPath, 'utf-8')) as FigmaSiteConfiguration
+  } catch {
+    return {}
+  }
+})()
 
 // Vite config — https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -26,13 +40,13 @@ export default defineConfig(({ mode }) => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, './src'),
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
       },
     },
     server: {
       host: process.env.FIGMA_DEV_SERVER_HOST || '0.0.0.0',
       port: parseInt(process.env.PORT || '8443'),
-      strictPort: true,
+      strictPort: false,
       watch: {
         ignored: [
           '**/.figma/**',
@@ -42,6 +56,7 @@ export default defineConfig(({ mode }) => {
     preview: {
       host: process.env.FIGMA_DEV_SERVER_HOST || '0.0.0.0',
       port: parseInt(process.env.PORT || '8443'),
+      strictPort: false,
     },
   }
 })
@@ -85,9 +100,9 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
     return html.replace(`<!-- ${slotName} -->`, content)
   }
 
-  const title = config.title ?? "Figma Make App"
-  const description = config.description ?? ''
-  const favicon = config.icons?.icon ?? ''
+  const title = config.title ?? "Hajarathu Shamna"
+  const description = config.description ?? ' portfolio website of Hajarathu Shamna'
+  const favicon = config.icons?.icon ?? "https://emojifavicons.com/sunflower?bg=20232a&shape=circle&gradient=custom&from=ffffff&to=6dd2fd&type=radial&theme=react"
   const socialImage = config.openGraph?.image ?? ''
   const language = sanitizeHtmlValue(config.language) || 'en'
   const googleAnalyticsId = sanitizeHtmlValue(config.analytics?.googleAnalyticsId)
