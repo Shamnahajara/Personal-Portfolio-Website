@@ -1,146 +1,177 @@
 import { useEffect, useState } from 'react';
+import { HERO_QUICK_FACTS, PROFILE } from '../data/portfolio';
 import { HeroSunflower } from '../components/Sunflower';
-import { useReveal } from '../hooks/useReveal';
+import { CopyEmailButton } from '../components/CopyEmailButton';
+import { ArrowRightIcon, GitHubIcon, LinkedInIcon } from '../components/Icons';
 
 export function Hero() {
   const [scrollY, setScrollY] = useState(0);
-  const textRef = useReveal();
-  const badgeRef = useReveal();
 
   useEffect(() => {
-    const h = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', h, { passive: true });
-    return () => window.removeEventListener('scroll', h);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const onScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const scrollParallax = scrollY * 0.18;
-
+  const scrollParallax = Math.min(scrollY * 0.16, 90);
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
     <section className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-[#FAF7F2]">
-      {/* Background grain texture overlay */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.025]"
-        style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.85\' numOctaves=\'4\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\'/%3E%3C/svg%3E")', backgroundSize: '200px' }} />
-
-      {/* Organic faint lines in background */}
-      <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path d="M-80 700 C200 500 400 750 700 550 C1000 350 1200 600 1600 400" stroke="#EDB82A" strokeWidth="1.5" opacity="0.1" strokeLinecap="round" fill="none" />
-        <path d="M-40 450 C150 300 300 550 550 380 C800 210 1050 480 1480 300" stroke="#6DAA52" strokeWidth="1" opacity="0.08" strokeLinecap="round" fill="none" />
-        <path d="M400 50 C420 200 380 350 420 500 C460 650 420 750 450 880" stroke="#EDB82A" strokeWidth="1" opacity="0.1" strokeLinecap="round" fill="none" />
+      {/* Subtle organic background lines */}
+      <svg
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <path
+          d="M-80 700 C200 500 400 750 700 550 C1000 350 1200 600 1600 400"
+          stroke="#EDB82A"
+          strokeWidth="1.5"
+          opacity="0.1"
+          strokeLinecap="round"
+          fill="none"
+        />
+        <path
+          d="M-40 450 C150 300 300 550 550 380 C800 210 1050 480 1480 300"
+          stroke="#6DAA52"
+          strokeWidth="1"
+          opacity="0.08"
+          strokeLinecap="round"
+          fill="none"
+        />
       </svg>
 
-      <div className="max-w-[1320px] mx-auto px-6 lg:px-12 w-full pt-24 pb-16">
-        <div className="grid lg:grid-cols-[1fr_480px] xl:grid-cols-[1fr_560px] gap-8 items-center min-h-[calc(100vh-8rem)]">
-
-          {/* ── Left: Text ── */}
-          <div ref={textRef} className="reveal order-2 lg:order-1">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 mb-10 px-4 py-2 rounded-full border border-[rgba(180,174,164,0.4)] bg-[rgba(250,247,242,0.7)]">
-              <span className="w-2 h-2 rounded-full bg-[#5A9A42]" style={{ animation: 'pulse-dot 2s ease-in-out infinite' }} />
-              <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.7rem', letterSpacing: '0.12em', color: '#5A9A42', textTransform: 'uppercase' }}>
-                Available for hire
+      <div className="max-w-[1320px] mx-auto px-6 lg:px-12 w-full pt-28 pb-14 relative z-10">
+        <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-12 items-center">
+          {/* Left: Employer-focused intro */}
+          <div className="order-2 lg:order-1">
+            <div className="inline-flex items-center gap-2.5 mb-7 px-3.5 py-1.5 rounded-full border border-[rgba(90,154,66,0.3)] bg-[#EEF5EB]">
+              <span
+                className="w-2 h-2 rounded-full bg-[#5A9A42]"
+                style={{ animation: 'pulse-dot 2.2s ease-in-out infinite' }}
+              />
+              <span className="font-mono-ui text-[11px] tracking-[0.1em] text-[#3B6D28] uppercase">
+                {PROFILE.availability}
               </span>
             </div>
 
-            {/* Main headline */}
+            <p className="font-mono-ui text-xs tracking-[0.14em] uppercase text-[#7A5010] mb-3">
+              {PROFILE.name} · {PROFILE.roleTitle}
+            </p>
+
             <h1
+              className="font-display font-extrabold text-[#1C1B18] mb-5"
               style={{
-                fontFamily: "'Fraunces', Georgia, serif",
-                fontWeight: 800,
-                fontSize: 'clamp(3.2rem, 7vw, 5.8rem)',
-                lineHeight: 1.02,
+                fontSize: 'clamp(2.65rem, 5.4vw, 4.75rem)',
+                lineHeight: 1.03,
                 letterSpacing: '-0.03em',
-                color: '#1C1B18',
-                marginBottom: '1.5rem',
               }}
             >
-              Hi, I'm<br />
-              <span style={{ color: '#EDB82A', fontStyle: 'italic' }}>Shamna.</span>
+              Backend-heavy MERN engineer building{' '}
+              <span className="text-[#D49B1A] italic font-bold">production SaaS</span> that scales cleanly.
             </h1>
 
-            <p
-              style={{
-                fontFamily: "'Fraunces', Georgia, serif",
-                fontSize: 'clamp(1.1rem, 2.2vw, 1.4rem)',
-                fontWeight: 400,
-                color: '#3A3835',
-                lineHeight: 1.45,
-                marginBottom: '1rem',
-                maxWidth: '540px',
-              }}
-            >
-              Backend-focused full-stack engineer building scalable SaaS products that real people use every day.
+            <p className="font-body text-base sm:text-[1.08rem] text-[#3A3835] leading-relaxed max-w-[580px] mb-7">
+              3+ years shipping multi-tenant CRMs, healthcare record systems, and automated payment platforms with{' '}
+              <strong className="font-semibold text-[#1C1B18]">Node.js, TypeScript, Express, MongoDB, React & Next.js</strong>.
+              I take ownership from database schema and RBAC security to deployed UI.
             </p>
 
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: '0.95rem', color: '#7A746A', lineHeight: 1.75, maxWidth: '500px', marginBottom: '2.5rem' }}>
-              3 years shipping production systems with Node.js, TypeScript, Next.js, MongoDB and React —
-              from multi-tenant architectures and REST APIs to full SaaS products used by 1,000+ users.
-            </p>
-
-            <div className="flex flex-wrap gap-3 mb-8">
-              <button className="btn btn-dark" onClick={() => scrollTo('projects')}>
-                View my work
-                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5h10M6.5 1.5l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            {/* Primary actions */}
+            <div className="flex flex-wrap items-center gap-3 mb-7">
+              <button type="button" className="btn btn-dark" onClick={() => scrollTo('projects')}>
+                Explore case studies
+                <ArrowRightIcon />
               </button>
-              <button className="btn btn-ghost" onClick={() => scrollTo('contact')}>
-                Let's talk
+              <button type="button" className="btn btn-gold" onClick={() => scrollTo('architecture')}>
+                Backend architecture
               </button>
+              <CopyEmailButton />
             </div>
 
-            <p style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.72rem', color: '#9A9490', letterSpacing: '0.06em' }}>
-              Currently open to full-time & freelance opportunities —{' '}
-              <span style={{ color: '#EDB82A' }}>ready to build.</span>
-            </p>
+            {/* Social quick links */}
+            <div className="flex flex-wrap items-center gap-5 text-sm text-[#6E685F]">
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-[#1C1B18] transition-colors font-mono-ui text-xs"
+              >
+                <GitHubIcon size={14} />
+                <span>{PROFILE.github.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-[#1C1B18] transition-colors font-mono-ui text-xs"
+              >
+                <LinkedInIcon size={14} />
+                <span>{PROFILE.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
+              </a>
+            </div>
           </div>
 
-          {/* ── Right: Sunflower ── */}
-          <div
-            className="order-1 lg:order-2 relative flex items-center justify-center"
-            style={{ minHeight: '380px' }}
-          >
-            {/* Glow circle */}
+          {/* Right: Signature sunflower artwork */}
+          <div className="order-1 lg:order-2 relative flex items-center justify-center min-h-[300px] lg:min-h-[420px]">
             <div
               className="absolute rounded-full pointer-events-none"
               style={{
-                width: '420px', height: '420px',
-                background: 'radial-gradient(circle, rgba(237,184,42,0.18) 0%, transparent 70%)',
-                top: '50%', left: '50%',
-                transform: `translate(-50%, calc(-50% + ${-scrollParallax * 0.3}px))`,
+                width: '380px',
+                height: '380px',
+                background: 'radial-gradient(circle, rgba(237,184,42,0.2) 0%, transparent 70%)',
+                top: '50%',
+                left: '50%',
+                transform: `translate(-50%, calc(-50% + ${-scrollParallax * 0.25}px))`,
               }}
             />
-            <div
-              ref={badgeRef as React.RefObject<HTMLDivElement>}
-              className="reveal"
-              style={{ transform: `translateY(${-scrollParallax}px)`, transition: 'transform 0.1s linear' }}
-            >
-              <HeroSunflower className="w-full max-w-[440px] lg:max-w-none drop-shadow-lg" />
+
+            <div style={{ transform: `translateY(${-scrollParallax}px)`, transition: 'transform 0.1s linear' }}>
+              <HeroSunflower className="w-[270px] sm:w-[330px] lg:w-[390px] drop-shadow-md" />
             </div>
 
-            {/* Floating tech pill */}
             <div
-              className="absolute bottom-12 -left-4 hidden lg:flex items-center gap-2 px-4 py-2.5 rounded-sm bg-[#FAF7F2] border border-[rgba(180,174,164,0.4)] shadow-sm"
-              style={{ animation: 'sf-bob 3.5s ease-in-out infinite 0.5s' }}
+              className="absolute bottom-8 left-0 xl:-left-4 hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-sm bg-[#FAF7F2]/95 border border-[rgba(180,174,164,0.45)] shadow-sm"
+              style={{ animation: 'sf-bob 3.8s ease-in-out infinite 0.4s' }}
             >
-              <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.7rem', color: '#3A3835' }}>
-                Node.js · Next.js · MongoDB
+              <span className="w-2 h-2 rounded-full bg-[#EDB82A]" />
+              <span className="font-mono-ui text-[11px] text-[#3A3835]">
+                Node.js · TypeScript · MongoDB · Next.js
               </span>
             </div>
+
             <div
-              className="absolute top-10 -right-2 hidden lg:flex items-center gap-2 px-4 py-2 rounded-sm bg-[#FDF6D6] border border-[rgba(237,184,42,0.35)] shadow-sm"
-              style={{ animation: 'sf-bob 4s ease-in-out infinite 1.2s' }}
+              className="absolute top-8 right-0 hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-sm bg-[#FDF6D6]/95 border border-[rgba(237,184,42,0.45)] shadow-sm"
+              style={{ animation: 'sf-bob 4.2s ease-in-out infinite 1s' }}
             >
-              <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.7rem', color: '#5C3E18' }}>
-                3 yrs · 1,000+ users served
+              <span className="font-mono-ui text-[11px] text-[#5C3E18]">
+                Multi-Tenant SaaS · RBAC · WebSockets
               </span>
             </div>
           </div>
         </div>
 
-        {/* Scroll nudge */}
-        <div className="hidden lg:flex flex-col items-center gap-2 absolute bottom-8 left-1/2 -translate-x-1/2 opacity-40">
-          <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.62rem', letterSpacing: '0.18em', color: '#7A746A', textTransform: 'uppercase' }}>Scroll</span>
-          <div className="w-px h-14" style={{ background: 'linear-gradient(to bottom, #7A746A, transparent)', animation: 'sf-bob 2s ease-in-out infinite' }} />
+        {/* Recruiter Quick-Facts Strip */}
+        <div className="mt-12 lg:mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {HERO_QUICK_FACTS.map((fact) => (
+            <div
+              key={fact.label}
+              className="p-4 sm:p-5 rounded-sm bg-[#F5EFE3]/80 border border-[rgba(180,174,164,0.34)]"
+            >
+              <p className="font-mono-ui text-[10px] tracking-[0.14em] uppercase text-[#7A5010] mb-1">
+                {fact.label}
+              </p>
+              <p className="font-display font-bold text-xl text-[#1C1B18] tracking-tight mb-1">
+                {fact.value}
+              </p>
+              <p className="font-body text-xs text-[#6E685F] leading-relaxed">
+                {fact.detail}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

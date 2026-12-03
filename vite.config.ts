@@ -100,8 +100,8 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
     return html.replace(`<!-- ${slotName} -->`, content)
   }
 
-  const title = config.title ?? "Hajarathu Shamna"
-  const description = config.description ?? ' portfolio website of Hajarathu Shamna'
+  const title = config.title ?? "Hajarathu Shamna — Full-Stack Engineer (Backend-Heavy · MERN)"
+  const description = config.description ?? 'Portfolio of Hajarathu Shamna — Full-Stack Software Engineer (3+ yrs) specialising in Node.js, TypeScript, Express.js, MongoDB, React, and Next.js.'
   const favicon = config.icons?.icon ?? "https://emojifavicons.com/sunflower?bg=20232a&shape=circle&gradient=custom&from=ffffff&to=6dd2fd&type=radial&theme=react"
   const socialImage = config.openGraph?.image ?? ''
   const language = sanitizeHtmlValue(config.language) || 'en'

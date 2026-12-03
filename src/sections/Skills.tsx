@@ -1,113 +1,114 @@
+import { useState } from 'react';
+import { EXPLORING_STACK, SKILL_CATEGORIES, SkillCategory } from '../data/portfolio';
 import { SunflowerMini } from '../components/Sunflower';
 import { useReveal } from '../hooks/useReveal';
 
-const CATS = [
-  {
-    label: 'Backend',
-    color: '#EDB82A',
-    skills: ['Node.js', 'Express.js', 'TypeScript', 'REST APIs', 'JWT Auth', 'RBAC', 'WebSockets', 'Middleware', 'API Security'],
-  },
-  {
-    label: 'Frontend',
-    color: '#6DAA52',
-    skills: ['Next.js', 'React', 'Redux Toolkit', 'JavaScript (ES6+)', 'Tailwind CSS', 'HTML5', 'CSS3'],
-  },
-  {
-    label: 'Database',
-    color: '#C8882A',
-    skills: ['MongoDB', 'Mongoose', 'MySQL', 'PostgreSQL', 'Aggregation Pipelines', 'Indexing', 'Query Optimisation'],
-  },
-  {
-    label: 'DevOps & Infra',
-    color: '#8882C0',
-    skills: ['AWS EC2', 'Nginx', 'PM2', 'Docker', 'CI/CD', 'Vercel', 'Git & GitHub', 'Environment Config'],
-  },
-  {
-    label: 'Integrations',
-    color: '#5A9A42',
-    skills: ['Stripe', 'Razorpay', 'PayPal', 'Cloudinary', 'Google OAuth', 'NextAuth', 'Firebase Auth', 'Mapbox', 'Multer'],
-  },
-];
+type FilterGroup = 'all' | SkillCategory['group'];
 
-const EXPLORING = ['Redis', 'BullMQ', 'Microservices', 'System Design', 'AI Agents', 'MCP', 'Fastify'];
+const FILTERS: { id: FilterGroup; label: string }[] = [
+  { id: 'all', label: 'All capabilities' },
+  { id: 'backend', label: 'Backend & Data' },
+  { id: 'frontend', label: 'Frontend (MERN)' },
+  { id: 'infra', label: 'DevOps & Integrations' },
+];
 
 export function Skills() {
   const headRef = useReveal();
   const gridRef = useReveal();
   const exploreRef = useReveal();
+  const [filter, setFilter] = useState<FilterGroup>('all');
+
+  const visibleCategories =
+    filter === 'all'
+      ? SKILL_CATEGORIES
+      : SKILL_CATEGORIES.filter((cat) => cat.group === filter);
 
   return (
-    <section id="work" className="py-28 lg:py-36 bg-[#FAF7F2]">
+    <section id="skills" className="py-24 lg:py-32 bg-[#FAF7F2]">
       <div className="max-w-[1320px] mx-auto px-6 lg:px-12">
+        {/* Header + Filter tabs */}
+        <div ref={headRef} className="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div>
+            <p className="section-eyebrow mb-4">03 — Capabilities</p>
+            <h2 className="section-title text-[#1C1B18]">
+              Production stack
+            </h2>
+          </div>
 
-        {/* Header */}
-        <div ref={headRef} className="reveal mb-16">
-          <p style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.7rem', letterSpacing: '0.18em', color: '#EDB82A', textTransform: 'uppercase', marginBottom: '1.2rem' }}>
-            03 — Capabilities
-          </p>
-          <h2
-            style={{
-              fontFamily: "'Fraunces', Georgia, serif",
-              fontWeight: 700,
-              fontSize: 'clamp(2.4rem, 4vw, 3.6rem)',
-              lineHeight: 1.05,
-              letterSpacing: '-0.03em',
-              color: '#1C1B18',
-            }}
-          >
-            What I build with
-          </h2>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter technical skills">
+            {FILTERS.map((f) => {
+              const active = filter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setFilter(f.id)}
+                  aria-pressed={active}
+                  className="px-3.5 py-1.5 rounded-full font-mono-ui text-xs border transition-colors cursor-pointer"
+                  style={{
+                    background: active ? '#1C1B18' : '#F5EFE3',
+                    color: active ? '#FAF7F2' : '#3A3835',
+                    borderColor: active ? '#1C1B18' : 'rgba(180,174,164,0.45)',
+                  }}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Skill grid */}
-        <div ref={gridRef} className="reveal grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {CATS.map((cat, ci) => (
-            <div key={cat.label} className="reveal" style={{ transitionDelay: `${ci * 0.08}s` }}>
-              <div className="flex items-center gap-2 mb-5 pb-4 border-b" style={{ borderColor: 'rgba(180,174,164,0.3)' }}>
-                <div className="w-2 h-2 rounded-full" style={{ background: cat.color }} />
-                <span style={{ fontFamily: "'Fraunces', Georgia, serif", fontWeight: 600, fontSize: '0.95rem', color: '#1C1B18', letterSpacing: '-0.01em' }}>
+        <div ref={gridRef} className="reveal grid sm:grid-cols-2 lg:grid-cols-3 gap-7 mb-14">
+          {visibleCategories.map((cat) => (
+            <div
+              key={cat.id}
+              className="p-6 rounded-sm bg-[#F5EFE3]/55 border border-[rgba(180,174,164,0.3)]"
+            >
+              <div className="flex items-center gap-2.5 mb-5 pb-3.5 border-b border-[rgba(180,174,164,0.3)]">
+                <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: cat.accent }} />
+                <h3 className="font-display font-semibold text-base text-[#1C1B18]">
                   {cat.label}
-                </span>
+                </h3>
               </div>
               <div className="flex flex-wrap gap-2">
-                {cat.skills.map((s) => (
-                  <span key={s} className="skill-chip">{s}</span>
+                {cat.skills.map((skill) => (
+                  <span key={skill} className="skill-chip">
+                    {skill}
+                  </span>
                 ))}
               </div>
             </div>
           ))}
         </div>
 
-        {/* Exploring */}
+        {/* Currently exploring */}
         <div
           ref={exploreRef}
-          className="reveal p-8 lg:p-10 rounded-sm"
-          style={{ background: '#FDF6D6', border: '1px solid rgba(237,184,42,0.3)' }}
+          className="reveal p-7 lg:p-9 rounded-sm"
+          style={{ background: '#FDF6D6', border: '1px solid rgba(237,184,42,0.35)' }}
         >
           <div className="flex items-center gap-3 mb-5 flex-wrap">
             <SunflowerMini size={18} />
-            <span
-              style={{ fontFamily: "'Fraunces', Georgia, serif", fontWeight: 600, fontSize: '1rem', color: '#1C1B18', letterSpacing: '-0.01em' }}
-            >
-              Currently exploring
-            </span>
-            <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: '0.82rem', color: '#7A746A', fontStyle: 'italic' }}>
-              — expanding the stack
+            <h3 className="font-display font-semibold text-base text-[#1C1B18]">
+              Currently exploring &amp; building with
+            </h3>
+            <span className="font-body text-xs text-[#6E685F] italic">
+              — deepening distributed systems &amp; AI engineering
             </span>
           </div>
           <div className="flex flex-wrap gap-2">
-            {EXPLORING.map((s) => (
+            {EXPLORING_STACK.map((item) => (
               <span
-                key={s}
+                key={item}
                 className="skill-chip"
-                style={{ background: 'white', borderColor: 'rgba(237,184,42,0.4)', color: '#5C3E18' }}
+                style={{ background: '#FFFFFF', borderColor: 'rgba(237,184,42,0.45)', color: '#5C3E18' }}
               >
-                {s}
+                {item}
               </span>
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );

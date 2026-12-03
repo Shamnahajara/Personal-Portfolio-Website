@@ -1,16 +1,30 @@
 import { useEffect, useRef } from 'react';
 
-export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.12) {
+export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.08) {
   const ref = useRef<T>(null);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) el.classList.add('in'); },
-      { threshold }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.classList.add('in');
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.classList.add('in');
+          observer.unobserve(el);
+        }
+      },
+      { threshold, rootMargin: '0px 0px -30px 0px' }
     );
-    obs.observe(el);
-    return () => obs.disconnect();
+
+    observer.observe(el);
+    return () => observer.disconnect();
   }, [threshold]);
+
   return ref;
 }

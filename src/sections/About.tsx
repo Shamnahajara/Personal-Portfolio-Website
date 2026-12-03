@@ -1,90 +1,64 @@
+import { ABOUT_TAGS, PROFILE } from '../data/portfolio';
 import { SunflowerDecor } from '../components/Sunflower';
 import { useReveal } from '../hooks/useReveal';
-
-const TAGS = [
-  { emoji: '⚙️', text: 'Backend Engineer' },
-  { emoji: '🔍', text: 'Problem solver' },
-  { emoji: '📚', text: 'Always learning' },
-  { emoji: '☕', text: 'Chai over coffee' },
-  { emoji: '🌻', text: 'Sunflower enthusiast' },
-  { emoji: '🐸', text: 'Professional frog reactor' },
-  { emoji: '🏹', text: 'Kerala-based' },
-  { emoji: '🌍', text: 'Remote-ready' },
-];
 
 export function About() {
   const headRef = useReveal();
   const bodyRef = useReveal();
 
   return (
-    <section id="about" className="relative py-28 lg:py-36 bg-[#FAF7F2] overflow-hidden">
-      {/* Decorative sunflower — far right */}
+    <section id="about" className="relative py-24 lg:py-32 bg-[#FAF7F2] overflow-hidden">
       <div className="absolute -right-12 top-12 opacity-[0.07] pointer-events-none">
-        <SunflowerDecor size={280} />
+        <SunflowerDecor size={260} />
       </div>
 
       <div className="max-w-[1320px] mx-auto px-6 lg:px-12">
-        <div className="grid lg:grid-cols-[340px_1fr] gap-16 lg:gap-24">
-
-          {/* ── Left: label + number ── */}
+        <div className="grid lg:grid-cols-[320px_1fr] gap-12 lg:gap-20 items-start">
+          {/* Left column */}
           <div ref={headRef} className="reveal">
-            <p style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.7rem', letterSpacing: '0.18em', color: '#EDB82A', textTransform: 'uppercase', marginBottom: '1.5rem' }}>
-              01 — About
-            </p>
-            <h2
-              style={{
-                fontFamily: "'Fraunces', Georgia, serif",
-                fontWeight: 700,
-                fontSize: 'clamp(2.4rem, 4vw, 3.6rem)',
-                lineHeight: 1.05,
-                letterSpacing: '-0.03em',
-                color: '#1C1B18',
-              }}
-            >
-              Behind<br />
-              <em style={{ fontStyle: 'italic', fontWeight: 400 }}>the code</em>
+            <p className="section-eyebrow mb-4">01 — About</p>
+            <h2 className="section-title text-[#1C1B18]">
+              Behind
+              <br />
+              <em className="italic font-normal">the systems</em>
             </h2>
-
-            {/* Accent line */}
-            <div className="mt-8 mb-10 w-12 h-0.5 bg-[#EDB82A]" />
-
-            <SunflowerDecor size={90} className="opacity-60" />
+            <div className="mt-7 mb-8 w-12 h-0.5 bg-[#EDB82A]" />
+            <p className="font-body text-sm text-[#6E685F] leading-relaxed mb-6">
+              Based in {PROFILE.location}. Experienced working in remote product teams and ready for both remote and onsite engineering roles.
+            </p>
+            <SunflowerDecor size={82} className="opacity-60 hidden lg:block" />
           </div>
 
-          {/* ── Right: content ── */}
-          <div ref={bodyRef} className="reveal reveal-delay-2">
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 'clamp(1rem, 1.6vw, 1.15rem)', color: '#3A3835', lineHeight: 1.85, marginBottom: '1.4rem' }}>
-              I'm a backend-focused full-stack engineer with 3 years of experience building and deploying
-              scalable SaaS applications — multi-tenant CRMs, healthcare platforms, automation tools
-              and production systems used by real businesses every day.
-            </p>
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 'clamp(1rem, 1.6vw, 1.15rem)', color: '#3A3835', lineHeight: 1.85, marginBottom: '1.4rem' }}>
-              My comfort zone is the backend: RESTful APIs, JWT authentication, role-based access control,
-              MongoDB schema design, query optimisation, and the complex business logic that makes an interface
-              actually useful. I've also grown into confident full-stack work — Next.js, React, Tailwind — because
-              good products need both sides done right.
-            </p>
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 'clamp(1rem, 1.6vw, 1.15rem)', color: '#3A3835', lineHeight: 1.85, marginBottom: '2.4rem' }}>
-              Based in Kochi, Kerala — I work well remotely, communicate clearly, and genuinely care
-              about the products I help build. Outside of terminals and pull requests, I'm probably
-              obsessing over something new to learn, or just looking at sunflowers.
-            </p>
+          {/* Right column */}
+          <div ref={bodyRef} className="reveal reveal-delay-1 space-y-6">
+            <div className="space-y-4 font-body text-[1rem] sm:text-[1.08rem] text-[#3A3835] leading-[1.82]">
+              <p>
+                I’m a software engineer with a strong backend foundation and 3+ years of experience building commercial SaaS products used by real teams every day. My work sits at the intersection of systems architecture and product delivery: clean data models, secure API boundaries, and interfaces that make complex workflows feel effortless.
+              </p>
+              <p>
+                My strength is owning the core engine that makes a product dependable — RESTful API design in Node.js and TypeScript, JWT authentication and RBAC, multi-tenant MongoDB modelling, WebSocket real-time alerts, and third-party payment or document pipelines. Because great user experiences depend on both sides working together, I also ship full-stack features end to end in Next.js and React.
+              </p>
+            </div>
 
-            {/* Tags */}
-            <div className="flex flex-wrap gap-2">
-              {TAGS.map((t) => (
+            {/* Portrait */}
+            <figure className="rounded-2xl overflow-hidden border border-[rgba(180,174,164,0.35)] shadow-[0_18px_45px_rgba(28,27,24,0.06)] bg-[#F5EFE3]">
+              <img
+                src={PROFILE.portraitPath}
+                alt="Hajarathu Shamna standing in a sunflower field"
+                loading="lazy"
+                className="w-full h-[320px] sm:h-[400px] object-cover object-center"
+              />
+            </figure>
+
+            {/* Clean role & focus tags */}
+            <div className="flex flex-wrap gap-2 pt-2">
+              {ABOUT_TAGS.map((tag) => (
                 <span
-                  key={t.text}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border"
-                  style={{
-                    fontFamily: "'Outfit', sans-serif",
-                    fontSize: '0.8rem',
-                    borderColor: 'rgba(180,174,164,0.5)',
-                    background: '#F5EFE3',
-                    color: '#3A3835',
-                  }}
+                  key={tag}
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[rgba(180,174,164,0.5)] bg-[#F5EFE3] font-body text-[0.8rem] text-[#3A3835]"
                 >
-                  <span>{t.emoji}</span> {t.text}
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#EDB82A]" aria-hidden="true" />
+                  {tag}
                 </span>
               ))}
             </div>

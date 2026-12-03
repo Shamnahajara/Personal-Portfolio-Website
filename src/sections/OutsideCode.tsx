@@ -1,85 +1,78 @@
 import { useState } from 'react';
+import { INTERESTS } from '../data/portfolio';
 import { FrogFace, FrogExpression } from '../components/Frog';
 import { SunflowerDecor } from '../components/Sunflower';
 import { useReveal } from '../hooks/useReveal';
 
-const INTERESTS = [
-  { emoji: '🤖', label: 'AI agents & automation', sub: 'Building and breaking things after hours' },
-  { emoji: '☕', label: 'Chai and long debugging sessions', sub: 'Somehow always related' },
-  { emoji: '🌻', label: 'Sunflowers', sub: 'Not just the icon — the real ones too' },
-  { emoji: '🏃', label: 'Running & fitness', sub: 'Best way to reset the brain' },
-  { emoji: '📷', label: 'Photography', sub: 'Visual storytelling on slow weekends' },
-  { emoji: '🌊', label: 'Kerala backwaters', sub: 'Home, and the best reset button' },
-];
-
-const FROG_MAP: Record<number, FrogExpression> = { 0: 'surprised', 1: 'neutral', 2: 'confused', 3: 'speechless' };
+const FROG_EXPRESSIONS: FrogExpression[] = ['neutral', 'surprised', 'confused', 'speechless'];
 
 export function OutsideCode() {
   const ref = useReveal();
-  const [activeEmoji, setActiveEmoji] = useState<number | null>(null);
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const [clickStep, setClickStep] = useState(0);
+
+  const frogExpression: FrogExpression =
+    activeIdx !== null
+      ? FROG_EXPRESSIONS[activeIdx % FROG_EXPRESSIONS.length]
+      : FROG_EXPRESSIONS[clickStep % FROG_EXPRESSIONS.length];
 
   return (
-    <section className="py-28 lg:py-36 bg-[#FAF7F2]">
+    <section className="py-24 lg:py-32" style={{ background: '#FDF6D6' }}>
       <div className="max-w-[1320px] mx-auto px-6 lg:px-12">
         <div ref={ref} className="reveal">
-          <p style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.7rem', letterSpacing: '0.18em', color: '#EDB82A', textTransform: 'uppercase', marginBottom: '1.2rem' }}>
-            10 — The person
+          <p className="section-eyebrow mb-4" style={{ color: '#7A5010' }}>
+            06 — Beyond the terminal
           </p>
 
-          <div className="grid lg:grid-cols-[1.2fr_1fr] gap-16 items-start">
+          <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-12 lg:gap-16 items-center">
             <div>
-              <h2
-                style={{
-                  fontFamily: "'Fraunces', Georgia, serif",
-                  fontWeight: 700,
-                  fontSize: 'clamp(2.4rem, 4vw, 3.6rem)',
-                  lineHeight: 1.05,
-                  letterSpacing: '-0.03em',
-                  color: '#1C1B18',
-                  marginBottom: '1.25rem',
-                }}
-              >
-                Outside<br />
-                <em style={{ fontStyle: 'italic', fontWeight: 400 }}>the code</em>
+              <h2 className="section-title text-[#1C1B18] mb-5">
+                Thoughtful craft,{' '}
+                <em className="italic font-normal">human behind the PRs</em>
               </h2>
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1rem', color: '#7A746A', lineHeight: 1.8, maxWidth: '420px', marginBottom: '2.5rem' }}>
-                There's a whole person behind the pull requests. Someone who genuinely loves the craft,
-                obsesses over interesting tech after hours, can't resist chai during a debugging session,
-                and occasionally insists that sunflowers fix most problems.
+
+              <blockquote className="font-display font-light italic text-xl sm:text-2xl text-[#1C1B18] leading-snug mb-4 max-w-xl">
+                “Great software is not only functional — it is thoughtful, clear and built to last.”
+              </blockquote>
+
+              <p className="font-body text-sm sm:text-base text-[#5A5450] leading-relaxed max-w-xl mb-8">
+                I care about the reliability of the systems behind an interface as much as the experience on top of it. Outside of shipping APIs and schemas, here is what keeps me curious and grounded:
               </p>
 
               <div className="grid sm:grid-cols-2 gap-3">
-                {INTERESTS.map((item, i) => (
+                {INTERESTS.map((item, idx) => (
                   <div
                     key={item.label}
-                    className="flex items-start gap-3 p-4 rounded-sm transition-colors"
-                    style={{ background: '#F5EFE3', border: '1px solid rgba(180,174,164,0.3)', cursor: 'default' }}
-                    onMouseEnter={() => setActiveEmoji(i)}
-                    onMouseLeave={() => setActiveEmoji(null)}
+                    className="flex items-start gap-3 p-4 rounded-sm transition-colors bg-[#FAF7F2]/90 border border-[rgba(180,174,164,0.35)]"
+                    onMouseEnter={() => setActiveIdx(idx)}
+                    onMouseLeave={() => setActiveIdx(null)}
                   >
-                    <span className="text-xl mt-0.5">{item.emoji}</span>
+                    <span className="text-xl mt-0.5" aria-hidden="true">
+                      {item.emoji}
+                    </span>
                     <div>
-                      <p style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 500, fontSize: '0.875rem', color: '#1C1B18' }}>{item.label}</p>
-                      <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: '0.75rem', color: '#9A9490' }}>{item.sub}</p>
+                      <p className="font-body font-medium text-sm text-[#1C1B18]">{item.label}</p>
+                      <p className="font-body text-xs text-[#6E685F] leading-relaxed">{item.sub}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Right: illustration */}
-            <div className="flex flex-col items-center gap-8 pt-4">
-              <SunflowerDecor size={160} className="opacity-80" />
-              <div className="text-center">
-                <FrogFace
-                  expression={activeEmoji !== null ? (FROG_MAP[activeEmoji % 4] ?? 'neutral') : 'neutral'}
-                  size={60}
-                  className="mx-auto mb-2"
-                />
-                <p style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.62rem', color: '#9A9490', letterSpacing: '0.08em' }}>
-                  {activeEmoji !== null ? 'hover reactions engaged' : 'hover an interest'}
-                </p>
-              </div>
+            {/* Subtle sunflower & frog personality */}
+            <div className="flex flex-col items-center justify-center gap-6 py-4">
+              <SunflowerDecor size={156} className="opacity-85" />
+              <button
+                type="button"
+                onClick={() => setClickStep((prev) => prev + 1)}
+                className="flex flex-col items-center gap-2 p-4 rounded-xl bg-[#FAF7F2]/80 border border-[rgba(180,174,164,0.35)] hover:border-[#EDB82A] transition-colors cursor-pointer"
+                aria-label="Cycle frog expression"
+              >
+                <FrogFace expression={frogExpression} size={52} />
+                <span className="font-mono-ui text-[11px] text-[#6E685F] tracking-wide">
+                  {activeIdx !== null ? 'Debugging mood: engaged' : 'Click for another mood'}
+                </span>
+              </button>
             </div>
           </div>
         </div>

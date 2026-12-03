@@ -6,16 +6,19 @@ export function HeroSunflower({ className = '' }: { className?: string }) {
 
   useEffect(() => {
     const el = groupRef.current;
-    if (!el) return;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const handler = (e: MouseEvent) => {
-      const rect = el.closest('svg')!.getBoundingClientRect();
+      const svg = el.closest('svg');
+      if (!svg) return;
+      const rect = svg.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
       const dx = (e.clientX - cx) / window.innerWidth;
       const dy = (e.clientY - cy) / window.innerHeight;
       el.style.transform = `rotate(${dx * 6}deg) translateY(${dy * 8}px)`;
     };
-    window.addEventListener('mousemove', handler);
+    window.addEventListener('mousemove', handler, { passive: true });
     return () => window.removeEventListener('mousemove', handler);
   }, []);
 
