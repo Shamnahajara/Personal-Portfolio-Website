@@ -1,3 +1,5 @@
+import type { InterestIconName } from '../components/Icons';
+
 export interface ProfileInfo {
   name: string;
   brand: string;
@@ -38,7 +40,6 @@ export interface SkillCategory {
   id: string;
   label: string;
   group: 'backend' | 'frontend' | 'infra';
-  accent: string;
   skills: string[];
 }
 
@@ -66,35 +67,38 @@ export interface ProjectItem {
   name: string;
   tagline: string;
   domain: 'crm' | 'healthtech' | 'automation';
+  liveUrl?: string;
   description: string;
   problem: string;
   role: string;
   challenge: string;
   outcome: string;
   tech: string[];
-  accentColor: string;
-  bgColor: string;
   architectureFlow: ArchitectureStep[];
   engineeringDecisions: string[];
 }
 
+export function formatDisplayUrl(url: string): string {
+  return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+}
+
 export interface InterestItem {
-  emoji: string;
+  icon: InterestIconName;
   label: string;
   sub: string;
 }
 
 export const PROFILE: ProfileInfo = {
   name: 'Hajarathu Shamna',
-  brand: 'SHAMNA',
-  roleTitle: 'Full-Stack Software Engineer · Backend-Heavy (MERN)',
-  experienceSummary: '3+ Years Building Production SaaS',
-  location: 'Ernakulam, Kerala, India',
-  availability: 'Open to full-time backend & MERN full-stack roles · Remote & Onsite',
+  brand: 'Shamna',
+  roleTitle: 'Full-stack software engineer · Backend-heavy (MERN)',
+  experienceSummary: '3+ years building production SaaS',
+  location: 'Kerala, India',
+  availability: 'Open to full-time backend and MERN roles · Remote or onsite',
   email: 'shamnahajara@gmail.com',
   linkedin: 'https://www.linkedin.com/in/hajarathu-shamna-755122273/',
   github: 'https://github.com/Shamnahajara',
-  portraitPath: '/images/portfolio-portrait.png',
+  portraitPath: `${import.meta.env.BASE_URL}images/portfolio-portrait.png`,
 };
 
 export const HERO_QUICK_FACTS: QuickFact[] = [
@@ -109,14 +113,14 @@ export const HERO_QUICK_FACTS: QuickFact[] = [
     detail: 'Node.js, Express, MongoDB, React, Next.js',
   },
   {
-    label: 'Backend Focus',
-    value: 'APIs & Data',
-    detail: 'Multi-tenancy, JWT/RBAC, WebSockets',
+    label: 'Backend Depth',
+    value: 'APIs, Cache & Auth',
+    detail: 'Multi-tenancy, JWT/RBAC, Redis, BullMQ, Zod',
   },
   {
-    label: 'Deployment',
-    value: 'AWS & Docker',
-    detail: 'EC2, Nginx, PM2, CI/CD, Payment Webhooks',
+    label: 'Quality & Ops',
+    value: 'Tested & Deployed',
+    detail: 'Jest/Vitest, Supertest, AWS EC2, Docker, Nginx',
   },
 ];
 
@@ -125,92 +129,92 @@ export const ABOUT_TAGS = [
   'MERN & TypeScript',
   'Multi-Tenant SaaS',
   'REST API & Schema Design',
-  'JWT & RBAC Security',
-  'Real-Time WebSockets',
-  'Kerala · Remote-Ready',
-  'Open to Onsite Roles',
+  'Redis & BullMQ Queues',
+  'JWT, RBAC & API Security',
+  'Jest / Vitest / Supertest',
+  'Kerala · Remote & Onsite',
 ];
 
 export const ARCHITECTURE_DOMAINS: ArchitectureDomain[] = [
   {
     id: 'apis',
     num: '01',
-    title: 'API Design & Type-Safe Services',
-    subtitle: 'Node.js · Express.js · TypeScript',
+    title: 'API Design, Validation & Testing',
+    subtitle: 'Node.js · Express · TypeScript · Zod · Swagger · Jest',
     summary:
-      'Structuring predictable, layered backend services where routing, validation, domain logic, and persistence remain cleanly decoupled.',
+      'Structuring predictable, layered backend services with strict request validation, OpenAPI documentation, and automated integration tests.',
     whatIDesign: [
-      'Versioned REST endpoints with explicit request/response contracts',
-      'Middleware pipelines for validation, auth guards, and centralised error handling',
-      'Modular service layers in TypeScript that stay easy to test and extend',
+      'Versioned REST endpoints documented with Swagger / OpenAPI contracts',
+      'Schema validation pipelines using Zod / Joi before data reaches service logic',
+      'Unit and API integration test suites using Jest, Vitest, and Supertest',
     ],
     safeguards:
-      'Consistent HTTP status semantics, strict schema validation before database writes, and clear separation between transport and business rules.',
-    stack: ['Node.js', 'TypeScript', 'Express.js', 'REST APIs', 'Middleware'],
+      'Consistent HTTP status semantics, strict payload validation before database writes, and regression coverage across critical endpoints.',
+    stack: ['Node.js', 'TypeScript', 'Express.js', 'Zod / Joi', 'Swagger / OpenAPI', 'Jest / Vitest', 'Supertest'],
   },
   {
     id: 'auth',
     num: '02',
-    title: 'Auth, RBAC & Multi-Tenancy',
-    subtitle: 'JWT · Role Permissions · Tenant Isolation',
+    title: 'Auth, RBAC & API Security',
+    subtitle: 'JWT · RBAC · Rate Limiting · Helmet · CORS',
     summary:
-      'Protecting shared SaaS platforms so every organisation and staff role sees only the records and actions it is authorised to touch.',
+      'Hardening multi-tenant SaaS APIs so every organisation and staff role only reaches authorised routes, tenants, and payloads.',
     whatIDesign: [
       'Stateless JWT authentication paired with Google OAuth flows',
       'Granular role-based access control (RBAC) enforced at middleware and query level',
-      'Tenant-scoped data models for commercial multi-organisation CRMs',
+      'API hardening with rate limiting, Helmet headers, strict CORS, and input sanitisation',
     ],
     safeguards:
-      'Never trusting client-supplied role or tenant identifiers; deriving scope from verified tokens and enforcing route-level permission checks.',
-    stack: ['JWT', 'RBAC', 'Google OAuth', 'Multi-tenant Architecture', 'API Security'],
+      'Never trusting client-supplied role or tenant identifiers; deriving scope from verified tokens and defending endpoints against abuse.',
+    stack: ['JWT', 'RBAC', 'Google OAuth', 'Rate Limiting', 'Helmet & CORS', 'Multi-Tenant SaaS'],
   },
   {
     id: 'database',
     num: '03',
-    title: 'MongoDB Modelling & Query Performance',
-    subtitle: 'MongoDB · Mongoose · PostgreSQL · MySQL',
+    title: 'MongoDB Modelling, Redis & Performance',
+    subtitle: 'MongoDB · Mongoose · Redis · PostgreSQL · MySQL',
     summary:
-      'Designing schemas and indexing strategies around real query patterns instead of letting collection growth slow down production APIs.',
+      'Designing schemas, compound indexes, and caching layers around real query patterns so data growth does not degrade API latency.',
     whatIDesign: [
       'Compound indexes aligned with high-frequency filter and sort paths',
-      'Aggregation pipelines for reporting, lead assignment, and analytics',
+      'Aggregation pipelines and Redis caching for hot read paths and session/rate state',
       'Audit-ready record versioning and schema validation for compliance workflows',
     ],
     safeguards:
-      'Avoiding unbounded document growth, validating references at write time, and profiling slow queries before they impact users.',
-    stack: ['MongoDB', 'Mongoose', 'Aggregation Pipelines', 'Indexing', 'PostgreSQL', 'MySQL'],
+      'Avoiding unbounded document growth, validating references at write time, and invalidating cache keys predictably on writes.',
+    stack: ['MongoDB', 'Mongoose', 'Redis', 'Aggregation Pipelines', 'Indexing', 'PostgreSQL', 'MySQL'],
   },
   {
     id: 'realtime',
     num: '04',
-    title: 'Real-Time Workflows & Batch Pipelines',
-    subtitle: 'WebSockets · CSV Ingestion · Webhooks',
+    title: 'Real-Time, Queues & Batch Pipelines',
+    subtitle: 'WebSockets · BullMQ · Cron Jobs · Webhooks',
     summary:
-      'Handling asynchronous, high-stakes events reliably — from emergency care-home alerts to payment verification and bulk CSV imports.',
+      'Handling asynchronous, high-stakes workloads reliably — from emergency care alerts and background job queues to payment webhooks and CSV imports.',
     whatIDesign: [
       'WebSocket channels for instant staff alerts and live CRM activity updates',
-      'CSV ingestion pipelines with automated deduplication and row-level validation',
-      'Payment verification & webhook handlers for Razorpay, Stripe, and PayPal',
+      'Background job queues and scheduled workflows using BullMQ and cron jobs',
+      'CSV deduplication pipelines and payment webhook verification (Razorpay, Stripe, PayPal)',
     ],
     safeguards:
-      'Idempotent webhook processing, deduplication keys on imports, and fallback state checks before releasing paid deliverables.',
-    stack: ['WebSockets', 'CSV Processing', 'Razorpay', 'Stripe', 'PayPal', 'PDF Generation'],
+      'Idempotent webhook & job execution, deduplication keys on imports, and fallback state checks before releasing paid deliverables.',
+    stack: ['WebSockets', 'BullMQ', 'Cron Jobs', 'CSV Processing', 'Razorpay', 'Stripe', 'PayPal'],
   },
   {
     id: 'infra',
     num: '05',
-    title: 'Production Infra & Full-Stack Delivery',
-    subtitle: 'Next.js · React · AWS EC2 · Docker · Nginx',
+    title: 'Full-Stack Delivery & Production Infra',
+    subtitle: 'Next.js App Router · React · TanStack Query · Docker · EC2',
     summary:
-      'Owning features from database schema to deployed UI so product teams do not hit handoff gaps between backend logic and frontend UX.',
+      'Owning features from database schema to deployed UI with modern React data fetching, containerised builds, and reliable server operations.',
     whatIDesign: [
-      'Next.js & React interfaces with clean state management and responsive Tailwind UI',
+      'Next.js App Router & React interfaces powered by TanStack Query and React Hook Form',
       'Dockerised deployments behind Nginx reverse proxies managed with PM2 on AWS EC2',
       'Environment configuration, media optimisation via Cloudinary, and CI/CD workflows',
     ],
     safeguards:
-      'Zero-surprise deployments through environment parity, structured logging, and careful frontend error/loading state handling.',
-    stack: ['Next.js', 'React', 'Tailwind CSS', 'AWS EC2', 'Docker', 'Nginx', 'PM2', 'CI/CD'],
+      'Zero-surprise deployments through environment parity, structured error states, and clean client-server cache synchronisation.',
+    stack: ['Next.js App Router', 'React', 'TanStack Query', 'React Hook Form', 'AWS EC2', 'Docker', 'Nginx', 'PM2'],
   },
 ];
 
@@ -233,7 +237,7 @@ export const WORKING_PRINCIPLES: WorkingPrinciple[] = [
   {
     num: '04',
     title: 'Keep sharpening the craft',
-    body: 'Expanding beyond core MERN into Redis, BullMQ, Fastify, distributed system design, and practical AI agent workflows.',
+    body: 'Expanding beyond core MERN into Fastify, microservices architecture, structured observability, and practical AI agent workflows.',
   },
 ];
 
@@ -242,59 +246,71 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: 'backend',
     label: 'Backend & APIs',
     group: 'backend',
-    accent: '#EDB82A',
     skills: [
       'Node.js',
       'TypeScript',
       'Express.js',
       'REST APIs',
-      'JWT Auth',
-      'RBAC',
+      'Zod / Joi Validation',
+      'Swagger / OpenAPI',
       'WebSockets',
-      'Middleware',
-      'API Design',
+      'Cron Jobs',
+      'Multi-Tenant SaaS',
       'Server Architecture',
     ],
   },
   {
     id: 'database',
-    label: 'Database & Modelling',
+    label: 'Database, Caching & Queues',
     group: 'backend',
-    accent: '#C8882A',
     skills: [
       'MongoDB',
       'Mongoose',
+      'Redis',
+      'BullMQ',
       'PostgreSQL',
       'MySQL',
       'Schema Design',
       'Aggregation Pipelines',
-      'Indexing',
-      'Query Optimisation',
-      'Data Modelling',
+      'Indexing & Optimisation',
+    ],
+  },
+  {
+    id: 'testing-security',
+    label: 'Testing & Security',
+    group: 'backend',
+    skills: [
+      'Jest',
+      'Vitest',
+      'Supertest',
+      'Unit & API Integration Testing',
+      'JWT Auth',
+      'RBAC',
+      'Rate Limiting',
+      'Helmet & CORS',
+      'Input Sanitisation',
     ],
   },
   {
     id: 'frontend',
     label: 'Frontend (MERN / Next.js)',
     group: 'frontend',
-    accent: '#6DAA52',
     skills: [
-      'Next.js',
+      'Next.js (App Router)',
       'React',
       'TypeScript',
       'JavaScript (ES6+)',
+      'TanStack Query',
+      'React Hook Form',
       'Redux Toolkit',
       'Tailwind CSS',
-      'HTML5 & CSS3',
       'Responsive UI',
-      'Component Design',
     ],
   },
   {
     id: 'devops',
     label: 'DevOps & Production',
     group: 'infra',
-    accent: '#5A9A42',
     skills: [
       'AWS EC2',
       'Docker',
@@ -311,7 +327,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: 'integrations',
     label: 'Payments & Integrations',
     group: 'infra',
-    accent: '#B86B2A',
     skills: [
       'Stripe',
       'Razorpay',
@@ -324,29 +339,14 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       'Third-Party APIs',
     ],
   },
-  {
-    id: 'product',
-    label: 'Product & Architecture',
-    group: 'backend',
-    accent: '#8882C0',
-    skills: [
-      'Multi-Tenant SaaS',
-      'Business Logic',
-      'Workflow Design',
-      'Audit & Versioning',
-      'CSV Batch Processing',
-      'Requirements Translation',
-      'Code Reviews',
-    ],
-  },
 ];
 
 export const EXPLORING_STACK = [
-  'Redis',
-  'BullMQ',
   'Fastify',
   'System Design',
   'Microservices',
+  'Structured Logging (Pino / Winston)',
+  'Observability & Sentry',
   'AI Agents',
   'LLM Workflows',
   'MCP',
@@ -360,11 +360,17 @@ export const MARQUEE_TECHS = [
   'Express.js',
   'MongoDB',
   'Mongoose',
+  'Redis',
+  'BullMQ',
   'Next.js',
   'React',
+  'TanStack Query',
+  'Zod',
+  'Swagger / OpenAPI',
+  'Jest & Vitest',
+  'Supertest',
   'PostgreSQL',
   'MySQL',
-  'REST APIs',
   'JWT Auth',
   'RBAC',
   'WebSockets',
@@ -374,9 +380,7 @@ export const MARQUEE_TECHS = [
   'PM2',
   'Stripe',
   'Razorpay',
-  'Cloudinary',
   'Tailwind CSS',
-  'Redux Toolkit',
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
@@ -386,7 +390,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: 'Full Stack Developer',
     employmentType: 'Full-time',
     period: 'Dec 2023 – Present',
-    location: 'Ernakulam, Kerala · Remote',
+    location: 'Kerala, India · Remote',
     summary:
       'Leading end-to-end development of scalable SaaS applications — backend architecture, RESTful API design, database modelling, and frontend integration — for real business clients. Transformed internal tools into commercial multi-tenant SaaS products.',
     highlights: [
@@ -426,6 +430,7 @@ export const PROJECTS: ProjectItem[] = [
     name: 'Lead Management CRM (SaaS)',
     tagline: 'Multi-Tenant SaaS · Flagship',
     domain: 'crm',
+    liveUrl: 'https://leads.i4interface.com',
     description:
       'Architected and delivered a multi-tenant sales CRM for managing the full lead lifecycle across client organisations — from CSV intake and automated assignment to follow-up tracking and reporting.',
     problem:
@@ -448,8 +453,6 @@ export const PROJECTS: ProjectItem[] = [
       'WebSockets',
       'CSV Processing',
     ],
-    accentColor: '#EDB82A',
-    bgColor: '#FDF6D6',
     architectureFlow: [
       {
         step: '01',
@@ -484,6 +487,7 @@ export const PROJECTS: ProjectItem[] = [
     name: 'Care Home Management System',
     tagline: 'HealthTech SaaS',
     domain: 'healthtech',
+    liveUrl: 'https://crm.lhccgroup.co.uk/',
     description:
       'Developed a secure healthcare platform for managing patient records, daily care actions, staff workflows, and compliance-oriented document tracking.',
     problem:
@@ -505,8 +509,6 @@ export const PROJECTS: ProjectItem[] = [
       'Audit Logs',
       'Record Versioning',
     ],
-    accentColor: '#6DAA52',
-    bgColor: '#EBF2E6',
     architectureFlow: [
       {
         step: '01',
@@ -541,6 +543,7 @@ export const PROJECTS: ProjectItem[] = [
     name: 'AstroVagmi — Astrology Platform',
     tagline: 'Automation & Payments Platform',
     domain: 'automation',
+    liveUrl: 'https://astrovagmi.com',
     description:
       'Built an automation-driven astrology product for generating personalised reports, processing payments, and delivering media-rich outputs to a global audience.',
     problem:
@@ -561,8 +564,6 @@ export const PROJECTS: ProjectItem[] = [
       'PDF Generation',
       'API Integrations',
     ],
-    accentColor: '#8882C0',
-    bgColor: '#EEEAF8',
     architectureFlow: [
       {
         step: '01',
@@ -594,21 +595,21 @@ export const PROJECTS: ProjectItem[] = [
 ];
 
 export const INTERESTS: InterestItem[] = [
-  { emoji: '🤖', label: 'AI agents & automation', sub: 'Exploring LLM workflows & MCP after hours' },
-  { emoji: '☕', label: 'Chai & debugging sessions', sub: 'Usually solving the trickiest edge case' },
-  { emoji: '🌻', label: 'Sunflowers', sub: 'Not just the motif — real fields too' },
-  { emoji: '🏃', label: 'Running & fitness', sub: 'Best way to reset after deep architecture work' },
-  { emoji: '📷', label: 'Photography', sub: 'Visual framing & storytelling on slow weekends' },
-  { emoji: '🌊', label: 'Kerala backwaters', sub: 'Home and the quietest reset button' },
+  { icon: 'cpu', label: 'AI agents & automation', sub: 'Exploring LLM workflows & MCP after hours' },
+  { icon: 'sun', label: 'Sunflowers', sub: 'Not just the motif — real fields too' },
+  { icon: 'coffee', label: 'Coffee & tea', sub: 'Essential companions for reading and debugging' },
+  { icon: 'book', label: 'Reading', sub: 'Engineering deep dives and non-fiction' },
+  { icon: 'compass', label: 'Travel', sub: 'New cities, perspectives, and slow mornings' },
+  { icon: 'mountain', label: 'Hiking', sub: 'Trails, fresh air, and resetting outside screens' },
 ];
 
 export const ENGAGEMENT_AREAS = [
-  'Backend API architecture (Node.js, Express, TypeScript)',
-  'Multi-tenant SaaS & CRM systems',
-  'MongoDB schema design & query optimisation',
-  'JWT authentication & granular RBAC',
-  'Next.js & React full-stack applications',
-  'Payment gateways (Stripe, Razorpay, PayPal)',
-  'Real-time WebSocket workflows',
+  'Backend API architecture (Node.js, Express, TypeScript, Zod)',
+  'Multi-tenant SaaS, RBAC & API security hardening',
+  'MongoDB schema design, Redis caching & BullMQ queues',
+  'Unit & API integration testing (Jest, Vitest, Supertest)',
+  'Next.js App Router, React & TanStack Query delivery',
+  'Payment gateways & webhooks (Stripe, Razorpay, PayPal)',
+  'Real-time WebSocket workflows & Swagger/OpenAPI docs',
   'Docker, Nginx & AWS EC2 deployment',
 ];

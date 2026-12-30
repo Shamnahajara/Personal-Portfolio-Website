@@ -1,144 +1,51 @@
 import { useState } from 'react';
-import { PROJECTS, ProjectItem } from '../data/portfolio';
-import { useReveal } from '../hooks/useReveal';
-import { ArrowRightIcon } from '../components/Icons';
+import { formatDisplayUrl, PROJECTS, ProjectItem } from '../data/portfolio';
+import { ArrowRightIcon, ExternalLinkIcon } from '../components/Icons';
 
-function ProjectArchitecturePreview({ project }: { project: ProjectItem }) {
+type ProjectFilter = 'all' | ProjectItem['domain'];
+
+const FILTERS: { id: ProjectFilter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'crm', label: 'Multi-tenant SaaS' },
+  { id: 'healthtech', label: 'HealthTech' },
+  { id: 'automation', label: 'Automation' },
+];
+
+function PipelineDiagram({ project }: { project: ProjectItem }) {
   return (
-    <div
-      className="relative p-5 sm:p-6 flex flex-col justify-between h-full overflow-hidden"
-      style={{ background: project.bgColor }}
-    >
-      <div className="flex items-center justify-between gap-2 mb-4">
-        <span
-          className="font-display font-extrabold text-3xl leading-none tracking-tight"
-          style={{ color: project.accentColor, opacity: 0.35 }}
-        >
-          {project.num}
-        </span>
-        <span className="font-mono-ui text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full bg-white/75 text-[#3A3835] border border-[rgba(28,27,24,0.08)]">
-          System Pipeline
-        </span>
-      </div>
+    <div className="p-6 lg:p-8 bg-[#FAF7F2] border-t lg:border-t-0 lg:border-l border-[rgba(28,27,24,0.12)] flex flex-col justify-center">
+      <p className="font-mono-ui text-xs text-[#6B655C] mb-5">
+        Request &amp; data pipeline
+      </p>
 
-      {/* Mini 4-step architecture pipeline */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 relative z-10">
+      <ol className="relative space-y-5">
+        <span
+          className="absolute left-[7px] top-2 bottom-2 w-px bg-[rgba(28,27,24,0.18)]"
+          aria-hidden="true"
+        />
         {project.architectureFlow.map((node) => (
-          <div
-            key={node.step}
-            className="p-2.5 rounded-sm bg-white/85 border border-[rgba(28,27,24,0.08)] shadow-[0_1px_2px_rgba(28,27,24,0.03)]"
-          >
-            <div className="flex items-center gap-1.5 mb-0.5">
-              <span
-                className="font-mono-ui text-[10px] font-medium"
-                style={{ color: project.accentColor }}
-              >
+          <li key={node.step} className="relative pl-7">
+            <span
+              className="absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full bg-[#FFFFFF] border-2 border-[#C79210] flex items-center justify-center"
+              aria-hidden="true"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C79210]" />
+            </span>
+            <div className="flex items-baseline gap-2 mb-0.5">
+              <span className="font-mono-ui text-xs text-[#7A5010] shrink-0">
                 {node.step}
               </span>
-              <span className="font-mono-ui text-[10px] font-medium text-[#1C1B18] truncate">
+              <span className="font-body font-medium text-sm text-[#1C1B18]">
                 {node.layer}
               </span>
             </div>
-            <p className="font-body text-[11px] text-[#5A5450] leading-snug line-clamp-2">
+            <p className="font-body text-xs sm:text-sm text-[#4A453D] leading-relaxed">
               {node.detail}
             </p>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
-  );
-}
-
-function ProjectCard({
-  project,
-  featured,
-  onOpen,
-}: {
-  project: ProjectItem;
-  featured: boolean;
-  onOpen: (id: string) => void;
-}) {
-  const [hovered, setHovered] = useState(false);
-  const ref = useReveal();
-
-  return (
-    <article
-      ref={ref}
-      className={`reveal proj-card rounded-sm overflow-hidden bg-[#FAF7F2] border border-[rgba(180,174,164,0.35)] transition-shadow duration-300 hover:shadow-md ${
-        featured ? 'md:col-span-2 grid md:grid-cols-[1.05fr_0.95fr]' : 'flex flex-col'
-      }`}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {/* Visual architecture preview */}
-      <div className={`relative ${featured ? 'order-1 md:order-2 min-h-[240px]' : 'min-h-[210px]'}`}>
-        <ProjectArchitecturePreview project={project} />
-        <div
-          className="absolute bottom-0 left-0 h-0.5 transition-all duration-500"
-          style={{ width: hovered ? '100%' : '0%', background: project.accentColor }}
-        />
-      </div>
-
-      {/* Info */}
-      <div className={`p-6 lg:p-8 flex flex-col justify-between ${featured ? 'order-2 md:order-1' : 'flex-1'}`}>
-        <div>
-          <p
-            className="font-mono-ui text-[11px] uppercase tracking-[0.14em] mb-2"
-            style={{ color: '#7A5010' }}
-          >
-            {project.tagline}
-          </p>
-
-          <h3
-            className="font-display font-bold text-xl lg:text-2xl text-[#1C1B18] tracking-tight mb-3 transition-transform duration-300"
-            style={{ transform: hovered ? 'translateX(3px)' : 'translateX(0)' }}
-          >
-            {project.name}
-          </h3>
-
-          <p className="font-body text-sm text-[#5A5450] leading-relaxed mb-4">
-            {project.description}
-          </p>
-
-          {/* Engineering challenge callout */}
-          <div
-            className="p-3.5 rounded-sm mb-5"
-            style={{ background: '#F5EFE3', borderLeft: `2px solid ${project.accentColor}` }}
-          >
-            <p className="font-mono-ui text-[10px] tracking-[0.12em] text-[#6E685F] uppercase mb-1">
-              Key engineering challenge
-            </p>
-            <p className="font-body text-xs sm:text-[0.82rem] text-[#3A3835] leading-relaxed">
-              {project.challenge}
-            </p>
-          </div>
-        </div>
-
-        <div>
-          <div className="flex flex-wrap gap-1.5 mb-5">
-            {project.tech.slice(0, featured ? 7 : 5).map((tech) => (
-              <span key={tech} className="skill-chip" style={{ fontSize: '0.65rem', padding: '0.22rem 0.6rem' }}>
-                {tech}
-              </span>
-            ))}
-            {project.tech.length > (featured ? 7 : 5) && (
-              <span className="skill-chip" style={{ fontSize: '0.65rem', padding: '0.22rem 0.6rem' }}>
-                +{project.tech.length - (featured ? 7 : 5)}
-              </span>
-            )}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onOpen(project.id)}
-            className="inline-flex items-center gap-2 font-body font-medium text-sm text-[#1C1B18] hover:text-[#7A5010] transition-colors cursor-pointer group"
-          >
-            <span>Inspect case study &amp; architecture</span>
-            <ArrowRightIcon size={12} className="transition-transform group-hover:translate-x-1" />
-          </button>
-        </div>
-      </div>
-    </article>
   );
 }
 
@@ -147,29 +54,158 @@ interface ProjectsProps {
 }
 
 export function Projects({ onOpenCase }: ProjectsProps) {
-  const ref = useReveal();
+  const [filter, setFilter] = useState<ProjectFilter>('all');
+
+  const visibleProjects =
+    filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.domain === filter);
+
+  const featured = filter === 'all' ? visibleProjects[0] : undefined;
+  const gridItems = filter === 'all' ? visibleProjects.slice(1) : visibleProjects;
 
   return (
-    <section id="projects" className="py-24 lg:py-32 bg-[#FAF7F2]">
-      <div className="max-w-[1320px] mx-auto px-6 lg:px-12">
-        <div ref={ref} className="reveal mb-14">
-          <p className="section-eyebrow mb-4">05 — Case Studies</p>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <section id="projects" className="w-full py-16 lg:py-24 bg-[#FFFFFF]">
+      <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p className="section-label mb-2">Selected work</p>
             <h2 className="section-title text-[#1C1B18]">Production systems built</h2>
-            <p className="font-body text-sm text-[#6E685F] max-w-sm leading-relaxed">
-              Commercial SaaS and automation platforms shipped in production — open any project to inspect its architecture flow and engineering decisions.
-            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+            {FILTERS.map((f) => {
+              const active = filter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setFilter(f.id)}
+                  aria-pressed={active}
+                  className="h-9 px-3.5 rounded-md font-body font-medium text-sm border transition-[background-color,color,border-color] duration-150 cursor-pointer"
+                  style={{
+                    background: active ? '#1C1B18' : 'transparent',
+                    color: active ? '#FAF7F2' : '#4A453D',
+                    borderColor: active ? '#1C1B18' : 'rgba(28, 27, 24, 0.16)',
+                  }}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {PROJECTS.map((project, index) => (
-            <ProjectCard
+        {/* Flagship card with hard-offset ochre shadow (calgary reference) */}
+        {featured && (
+          <article className="rounded-xl overflow-hidden bg-[#FFFFFF] border border-[rgba(28,27,24,0.16)] card-offset-accent grid lg:grid-cols-[1.08fr_0.92fr] mb-12">
+            <div className="p-6 lg:p-8 flex flex-col justify-between gap-6">
+              <div>
+                <p className="font-mono-ui text-xs text-[#7A5010] mb-2">
+                  {featured.num} · {featured.tagline}
+                </p>
+                <h3 className="font-display font-medium text-2xl lg:text-3xl text-[#1C1B18] tracking-tight mb-3">
+                  {featured.name}
+                </h3>
+                <p className="font-body text-sm sm:text-base text-[#4A453D] leading-relaxed mb-5">
+                  {featured.description}
+                </p>
+                <p className="font-body text-sm text-[#4A453D] leading-relaxed">
+                  <strong className="font-medium text-[#1C1B18]">Engineering challenge:</strong>{' '}
+                  {featured.challenge}
+                </p>
+              </div>
+
+              <div className="space-y-4 pt-5 border-t border-[rgba(28,27,24,0.12)]">
+                <p className="font-mono-ui text-xs text-[#6B655C] leading-relaxed">
+                  {featured.tech.join(' · ')}
+                </p>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <button
+                    type="button"
+                    onClick={() => onOpenCase(featured.id)}
+                    className="inline-flex items-center gap-2 font-body font-medium text-sm text-[#1C1B18] hover:text-[#7A5010] transition-colors cursor-pointer"
+                  >
+                    <span>Read case study</span>
+                    <ArrowRightIcon />
+                  </button>
+                  {featured.liveUrl && (
+                    <a
+                      href={featured.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 font-mono-ui text-xs text-[#4A453D] hover:text-[#1C1B18] transition-colors"
+                    >
+                      <span>{formatDisplayUrl(featured.liveUrl)}</span>
+                      <ExternalLinkIcon />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <PipelineDiagram project={featured} />
+          </article>
+        )}
+
+        {/* Secondary / filtered project cards */}
+        <div className={`grid gap-8 ${gridItems.length > 1 ? 'md:grid-cols-2' : 'max-w-3xl'}`}>
+          {gridItems.map((project) => (
+            <article
               key={project.id}
-              project={project}
-              featured={index === 0}
-              onOpen={onOpenCase}
-            />
+              className="rounded-xl bg-[#FAF7F2] border border-[rgba(28,27,24,0.14)] p-6 lg:p-8 card-offset flex flex-col justify-between gap-6"
+            >
+              <div>
+                <p className="font-mono-ui text-xs text-[#7A5010] mb-2">
+                  {project.num} · {project.tagline}
+                </p>
+                <h3 className="font-display font-medium text-2xl text-[#1C1B18] tracking-tight mb-3">
+                  {project.name}
+                </h3>
+                <p className="font-body text-sm sm:text-base text-[#4A453D] leading-relaxed mb-4">
+                  {project.description}
+                </p>
+                <p className="font-body text-sm text-[#4A453D] leading-relaxed mb-5">
+                  <strong className="font-medium text-[#1C1B18]">Key challenge:</strong>{' '}
+                  {project.challenge}
+                </p>
+
+                <ol className="space-y-2 border-l-2 border-[#E0AC24] pl-4">
+                  {project.architectureFlow.map((node) => (
+                    <li key={node.step} className="text-xs sm:text-sm text-[#4A453D] leading-snug">
+                      <span className="font-mono-ui text-xs text-[#7A5010] mr-2">{node.step}</span>
+                      <span className="font-medium text-[#1C1B18]">{node.layer}:</span>{' '}
+                      {node.detail}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div className="space-y-3 pt-4 border-t border-[rgba(28,27,24,0.12)]">
+                <p className="font-mono-ui text-xs text-[#6B655C] leading-relaxed">
+                  {project.tech.join(' · ')}
+                </p>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <button
+                    type="button"
+                    onClick={() => onOpenCase(project.id)}
+                    className="inline-flex items-center gap-2 font-body font-medium text-sm text-[#1C1B18] hover:text-[#7A5010] transition-colors cursor-pointer"
+                  >
+                    <span>Read case study</span>
+                    <ArrowRightIcon />
+                  </button>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 font-mono-ui text-xs text-[#4A453D] hover:text-[#1C1B18] transition-colors"
+                    >
+                      <span>{formatDisplayUrl(project.liveUrl)}</span>
+                      <ExternalLinkIcon />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
           ))}
         </div>
       </div>

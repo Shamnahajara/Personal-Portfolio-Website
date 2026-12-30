@@ -1,68 +1,47 @@
-import { ABOUT_TAGS, PROFILE } from '../data/portfolio';
-import { SunflowerDecor } from '../components/Sunflower';
-import { useReveal } from '../hooks/useReveal';
+import { PROFILE } from '../data/portfolio';
+
+const PROFILE_DETAILS = [
+  { label: 'Role', value: 'Full-stack engineer (Backend-heavy)' },
+  { label: 'Experience', value: '3+ years (Dec 2023 – Present)' },
+  { label: 'Base', value: PROFILE.location },
+  { label: 'Availability', value: 'Open to full-time roles' },
+  { label: 'Working mode', value: 'Remote or onsite' },
+  { label: 'Core stack', value: 'Node.js, TypeScript, MongoDB, Next.js' },
+];
 
 export function About() {
-  const headRef = useReveal();
-  const bodyRef = useReveal();
-
   return (
-    <section id="about" className="relative py-24 lg:py-32 bg-[#FAF7F2] overflow-hidden">
-      <div className="absolute -right-12 top-12 opacity-[0.07] pointer-events-none">
-        <SunflowerDecor size={260} />
-      </div>
-
-      <div className="max-w-[1320px] mx-auto px-6 lg:px-12">
-        <div className="grid lg:grid-cols-[320px_1fr] gap-12 lg:gap-20 items-start">
-          {/* Left column */}
-          <div ref={headRef} className="reveal">
-            <p className="section-eyebrow mb-4">01 — About</p>
-            <h2 className="section-title text-[#1C1B18]">
-              Behind
-              <br />
-              <em className="italic font-normal">the systems</em>
+    <section id="about" className="w-full py-16 lg:py-24 bg-[#FFFFFF]">
+      <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
+        <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-start">
+          <div>
+            <p className="section-label mb-2">About</p>
+            <h2 className="section-title text-[#1C1B18] mb-6">
+              Behind the systems
             </h2>
-            <div className="mt-7 mb-8 w-12 h-0.5 bg-[#EDB82A]" />
-            <p className="font-body text-sm text-[#6E685F] leading-relaxed mb-6">
-              Based in {PROFILE.location}. Experienced working in remote product teams and ready for both remote and onsite engineering roles.
-            </p>
-            <SunflowerDecor size={82} className="opacity-60 hidden lg:block" />
-          </div>
-
-          {/* Right column */}
-          <div ref={bodyRef} className="reveal reveal-delay-1 space-y-6">
-            <div className="space-y-4 font-body text-[1rem] sm:text-[1.08rem] text-[#3A3835] leading-[1.82]">
+            <div className="space-y-4 font-body text-base text-[#4A453D] leading-[1.7] max-w-[40rem]">
               <p>
-                I’m a software engineer with a strong backend foundation and 3+ years of experience building commercial SaaS products used by real teams every day. My work sits at the intersection of systems architecture and product delivery: clean data models, secure API boundaries, and interfaces that make complex workflows feel effortless.
+                I am a software engineer with a backend foundation and 3+ years of experience building commercial SaaS products used by business teams every day. I focus on predictable data models, clear API boundaries, and interfaces that keep complex operational workflows straightforward.
               </p>
               <p>
-                My strength is owning the core engine that makes a product dependable — RESTful API design in Node.js and TypeScript, JWT authentication and RBAC, multi-tenant MongoDB modelling, WebSocket real-time alerts, and third-party payment or document pipelines. Because great user experiences depend on both sides working together, I also ship full-stack features end to end in Next.js and React.
+                My strength is owning the core engine that keeps a product dependable: RESTful API design in Node.js and TypeScript, JWT authentication and RBAC, multi-tenant MongoDB modelling, WebSocket real-time alerts, and third-party payment or document pipelines. I also deliver features end to end in Next.js and React.
               </p>
             </div>
-
-            {/* Portrait */}
-            <figure className="rounded-2xl overflow-hidden border border-[rgba(180,174,164,0.35)] shadow-[0_18px_45px_rgba(28,27,24,0.06)] bg-[#F5EFE3]">
-              <img
-                src={PROFILE.portraitPath}
-                alt="Hajarathu Shamna standing in a sunflower field"
-                loading="lazy"
-                className="w-full h-[320px] sm:h-[400px] object-cover object-center"
-              />
-            </figure>
-
-            {/* Clean role & focus tags */}
-            <div className="flex flex-wrap gap-2 pt-2">
-              {ABOUT_TAGS.map((tag) => (
-                <span
-                  key={tag}
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[rgba(180,174,164,0.5)] bg-[#F5EFE3] font-body text-[0.8rem] text-[#3A3835]"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#EDB82A]" aria-hidden="true" />
-                  {tag}
-                </span>
-              ))}
-            </div>
           </div>
+
+          {/* Cvio-inspired clean CV metadata grid */}
+          <dl className="bg-[#FAF7F2] border border-[rgba(28,27,24,0.14)] rounded-xl p-6 lg:p-8 card-offset grid sm:grid-cols-2 gap-x-6 gap-y-5">
+            {PROFILE_DETAILS.map((item) => (
+              <div key={item.label} className="pb-4 border-b border-[rgba(28,27,24,0.1)]">
+                <dt className="font-mono-ui text-xs text-[#6B655C] mb-1">
+                  {item.label}
+                </dt>
+                <dd className="font-body font-medium text-sm text-[#1C1B18] leading-snug">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

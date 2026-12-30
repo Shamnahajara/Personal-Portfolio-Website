@@ -3,14 +3,14 @@ import { PROFILE } from '../data/portfolio';
 import { CheckIcon, CopyIcon } from './Icons';
 
 interface CopyEmailButtonProps {
-  variant?: 'ghost' | 'pill';
+  variant?: 'secondary' | 'link';
   label?: string;
   className?: string;
 }
 
 export function CopyEmailButton({
-  variant = 'ghost',
-  label = PROFILE.email,
+  variant = 'secondary',
+  label = 'Copy email',
   className = '',
 }: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
@@ -30,16 +30,16 @@ export function CopyEmailButton({
     }
   };
 
-  if (variant === 'pill') {
+  if (variant === 'link') {
     return (
       <button
         type="button"
         onClick={handleCopy}
         aria-label={copied ? 'Email copied to clipboard' : `Copy email address ${PROFILE.email}`}
-        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[rgba(180,174,164,0.45)] bg-[#FAF7F2] text-xs font-mono-ui text-[#3A3835] hover:border-[#EDB82A] hover:bg-[#FDF6D6] transition-colors cursor-pointer ${className}`}
+        className={`inline-flex items-center gap-2 font-body text-sm text-[#4A453D] hover:text-[#1C1B18] transition-colors cursor-pointer ${className}`}
       >
-        {copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
-        <span>{copied ? 'Copied email!' : label}</span>
+        {copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
+        <span>{copied ? 'Email copied' : label}</span>
       </button>
     );
   }
@@ -49,10 +49,10 @@ export function CopyEmailButton({
       type="button"
       onClick={handleCopy}
       aria-label={copied ? 'Email copied to clipboard' : `Copy email address ${PROFILE.email}`}
-      className={`btn btn-ghost ${className}`}
+      className={`btn btn-secondary ${className}`}
     >
-      {copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
-      <span>{copied ? 'Email copied!' : label}</span>
+      {copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
+      <span>{copied ? 'Email copied' : label}</span>
     </button>
   );
 }

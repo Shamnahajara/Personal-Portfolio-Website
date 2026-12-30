@@ -102,7 +102,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
 
   const title = config.title ?? "Hajarathu Shamna — Full-Stack Engineer (Backend-Heavy · MERN)"
   const description = config.description ?? 'Portfolio of Hajarathu Shamna — Full-Stack Software Engineer (3+ yrs) specialising in Node.js, TypeScript, Express.js, MongoDB, React, and Next.js.'
-  const favicon = config.icons?.icon ?? "https://emojifavicons.com/sunflower?bg=20232a&shape=circle&gradient=custom&from=ffffff&to=6dd2fd&type=radial&theme=react"
+  const favicon = config.icons?.icon ?? `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><g fill="#E0AC24"><ellipse cx="12" cy="5.2" rx="2.3" ry="3.8"/><ellipse cx="12" cy="18.8" rx="2.3" ry="3.8"/><ellipse cx="5.2" cy="12" rx="3.8" ry="2.3"/><ellipse cx="18.8" cy="12" rx="3.8" ry="2.3"/><ellipse cx="7.2" cy="7.2" rx="2.2" ry="3.6" transform="rotate(-45 7.2 7.2)"/><ellipse cx="16.8" cy="7.2" rx="2.2" ry="3.6" transform="rotate(45 16.8 7.2)"/><ellipse cx="7.2" cy="16.8" rx="2.2" ry="3.6" transform="rotate(45 7.2 16.8)"/><ellipse cx="16.8" cy="16.8" rx="2.2" ry="3.6" transform="rotate(-45 16.8 16.8)"/></g><circle cx="12" cy="12" r="4.8" fill="#3D280A"/></svg>')}`
   const socialImage = config.openGraph?.image ?? ''
   const language = sanitizeHtmlValue(config.language) || 'en'
   const googleAnalyticsId = sanitizeHtmlValue(config.analytics?.googleAnalyticsId)

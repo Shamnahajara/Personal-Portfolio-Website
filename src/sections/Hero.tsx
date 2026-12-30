@@ -1,178 +1,106 @@
-import { useEffect, useState } from 'react';
 import { HERO_QUICK_FACTS, PROFILE } from '../data/portfolio';
-import { HeroSunflower } from '../components/Sunflower';
 import { CopyEmailButton } from '../components/CopyEmailButton';
 import { ArrowRightIcon, GitHubIcon, LinkedInIcon } from '../components/Icons';
 
 export function Hero() {
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const onScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  const scrollParallax = Math.min(scrollY * 0.16, 90);
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-[#FAF7F2]">
-      {/* Subtle organic background lines */}
-      <svg
-        className="absolute inset-0 w-full h-full pointer-events-none"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden="true"
-      >
-        <path
-          d="M-80 700 C200 500 400 750 700 550 C1000 350 1200 600 1600 400"
-          stroke="#EDB82A"
-          strokeWidth="1.5"
-          opacity="0.1"
-          strokeLinecap="round"
-          fill="none"
-        />
-        <path
-          d="M-40 450 C150 300 300 550 550 380 C800 210 1050 480 1480 300"
-          stroke="#6DAA52"
-          strokeWidth="1"
-          opacity="0.08"
-          strokeLinecap="round"
-          fill="none"
-        />
-      </svg>
-
-      <div className="max-w-[1320px] mx-auto px-6 lg:px-12 w-full pt-28 pb-14 relative z-10">
-        <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-12 items-center">
-          {/* Left: Employer-focused intro */}
+    <section className="w-full bg-[#FAF7F2] pt-28 pb-12 lg:pt-32 lg:pb-16">
+      <div className="max-w-[1200px] mx-auto px-6 lg:px-8 w-full hero-enter">
+        <div className="grid lg:grid-cols-[1.12fr_0.88fr] gap-12 lg:gap-16 items-center">
+          {/* Left column */}
           <div className="order-2 lg:order-1">
-            <div className="inline-flex items-center gap-2.5 mb-7 px-3.5 py-1.5 rounded-full border border-[rgba(90,154,66,0.3)] bg-[#EEF5EB]">
-              <span
-                className="w-2 h-2 rounded-full bg-[#5A9A42]"
-                style={{ animation: 'pulse-dot 2.2s ease-in-out infinite' }}
-              />
-              <span className="font-mono-ui text-[11px] tracking-[0.1em] text-[#3B6D28] uppercase">
-                {PROFILE.availability}
-              </span>
-            </div>
-
-            <p className="font-mono-ui text-xs tracking-[0.14em] uppercase text-[#7A5010] mb-3">
-              {PROFILE.name} · {PROFILE.roleTitle}
+            <p className="inline-flex items-center gap-2 text-xs font-mono-ui text-[#4A453D] mb-5">
+              <span className="w-2 h-2 rounded-full bg-[#E0AC24] shrink-0" aria-hidden="true" />
+              <span>{PROFILE.name} · {PROFILE.location}</span>
             </p>
 
             <h1
-              className="font-display font-extrabold text-[#1C1B18] mb-5"
+              className="font-display font-medium text-[#1C1B18] mb-5"
               style={{
-                fontSize: 'clamp(2.65rem, 5.4vw, 4.75rem)',
-                lineHeight: 1.03,
-                letterSpacing: '-0.03em',
+                fontSize: 'clamp(2.25rem, 4.2vw, 3.6rem)',
+                lineHeight: 1.07,
+                letterSpacing: '-0.025em',
               }}
             >
               Backend-heavy MERN engineer building{' '}
-              <span className="text-[#D49B1A] italic font-bold">production SaaS</span> that scales cleanly.
+              <span className="text-[#7A5010]">production SaaS</span>
             </h1>
 
-            <p className="font-body text-base sm:text-[1.08rem] text-[#3A3835] leading-relaxed max-w-[580px] mb-7">
-              3+ years shipping multi-tenant CRMs, healthcare record systems, and automated payment platforms with{' '}
-              <strong className="font-semibold text-[#1C1B18]">Node.js, TypeScript, Express, MongoDB, React & Next.js</strong>.
-              I take ownership from database schema and RBAC security to deployed UI.
+            <p className="font-body text-base text-[#4A453D] leading-relaxed max-w-[33rem] mb-7">
+              3+ years shipping multi-tenant CRMs, healthcare record systems, and automated payment platforms with Node.js, TypeScript, Express, MongoDB, React, and Next.js.
             </p>
 
-            {/* Primary actions */}
             <div className="flex flex-wrap items-center gap-3 mb-7">
-              <button type="button" className="btn btn-dark" onClick={() => scrollTo('projects')}>
-                Explore case studies
+              <button type="button" className="btn btn-primary" onClick={() => scrollTo('projects')}>
+                <span>Selected work</span>
                 <ArrowRightIcon />
               </button>
-              <button type="button" className="btn btn-gold" onClick={() => scrollTo('architecture')}>
-                Backend architecture
+              <button type="button" className="btn btn-secondary" onClick={() => scrollTo('architecture')}>
+                <span>Architecture</span>
               </button>
-              <CopyEmailButton />
             </div>
 
-            {/* Social quick links */}
-            <div className="flex flex-wrap items-center gap-5 text-sm text-[#6E685F]">
+            <div className="flex flex-wrap items-center gap-6 text-sm text-[#4A453D]">
+              <CopyEmailButton variant="link" label="Copy email" />
               <a
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-[#1C1B18] transition-colors font-mono-ui text-xs"
+                className="inline-flex items-center gap-2 hover:text-[#1C1B18] transition-colors"
               >
-                <GitHubIcon size={14} />
-                <span>{PROFILE.github.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
+                <GitHubIcon />
+                <span>GitHub</span>
               </a>
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-[#1C1B18] transition-colors font-mono-ui text-xs"
+                className="inline-flex items-center gap-2 hover:text-[#1C1B18] transition-colors"
               >
-                <LinkedInIcon size={14} />
-                <span>{PROFILE.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
+                <LinkedInIcon />
+                <span>LinkedIn</span>
               </a>
             </div>
           </div>
 
-          {/* Right: Signature sunflower artwork */}
-          <div className="order-1 lg:order-2 relative flex items-center justify-center min-h-[300px] lg:min-h-[420px]">
-            <div
-              className="absolute rounded-full pointer-events-none"
-              style={{
-                width: '380px',
-                height: '380px',
-                background: 'radial-gradient(circle, rgba(237,184,42,0.2) 0%, transparent 70%)',
-                top: '50%',
-                left: '50%',
-                transform: `translate(-50%, calc(-50% + ${-scrollParallax * 0.25}px))`,
-              }}
-            />
-
-            <div style={{ transform: `translateY(${-scrollParallax}px)`, transition: 'transform 0.1s linear' }}>
-              <HeroSunflower className="w-[270px] sm:w-[330px] lg:w-[390px] drop-shadow-md" />
-            </div>
-
-            <div
-              className="absolute bottom-8 left-0 xl:-left-4 hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-sm bg-[#FAF7F2]/95 border border-[rgba(180,174,164,0.45)] shadow-sm"
-              style={{ animation: 'sf-bob 3.8s ease-in-out infinite 0.4s' }}
-            >
-              <span className="w-2 h-2 rounded-full bg-[#EDB82A]" />
-              <span className="font-mono-ui text-[11px] text-[#3A3835]">
-                Node.js · TypeScript · MongoDB · Next.js
-              </span>
-            </div>
-
-            <div
-              className="absolute top-8 right-0 hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-sm bg-[#FDF6D6]/95 border border-[rgba(237,184,42,0.45)] shadow-sm"
-              style={{ animation: 'sf-bob 4.2s ease-in-out infinite 1s' }}
-            >
-              <span className="font-mono-ui text-[11px] text-[#5C3E18]">
-                Multi-Tenant SaaS · RBAC · WebSockets
-              </span>
+          {/* Right column: real sunflower-field portrait with offset editorial frame (calgary reference) */}
+          <div className="order-1 lg:order-2 flex justify-center lg:justify-end pr-3 pb-3">
+            <div className="relative w-full max-w-[460px]">
+              {/* Shifted thin ochre outline frame */}
+              <div
+                className="absolute inset-0 rounded-2xl border-2 border-[#E0AC24] translate-x-3 translate-y-3 pointer-events-none"
+                aria-hidden="true"
+              />
+              <figure className="relative rounded-2xl overflow-hidden bg-[#F3EEE4] border border-[rgba(28,27,24,0.14)] aspect-[4/3] lg:aspect-[5/4] w-full">
+                <img
+                  src={PROFILE.portraitPath}
+                  alt="Hajarathu Shamna standing in a sunflower field"
+                  fetchPriority="high"
+                  className="w-full h-full object-cover object-center"
+                />
+              </figure>
             </div>
           </div>
         </div>
 
-        {/* Recruiter Quick-Facts Strip */}
-        <div className="mt-12 lg:mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {/* Clean CV quick-facts strip kept inside 1440x900 above the fold */}
+        <dl className="mt-12 lg:mt-14 pt-6 border-t border-[rgba(28,27,24,0.12)] grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {HERO_QUICK_FACTS.map((fact) => (
-            <div
-              key={fact.label}
-              className="p-4 sm:p-5 rounded-sm bg-[#F5EFE3]/80 border border-[rgba(180,174,164,0.34)]"
-            >
-              <p className="font-mono-ui text-[10px] tracking-[0.14em] uppercase text-[#7A5010] mb-1">
+            <div key={fact.label}>
+              <dt className="font-mono-ui text-xs text-[#6B655C] mb-1">
                 {fact.label}
-              </p>
-              <p className="font-display font-bold text-xl text-[#1C1B18] tracking-tight mb-1">
+              </dt>
+              <dd className="font-display font-medium text-lg text-[#1C1B18] leading-snug mb-1 tabular-nums">
                 {fact.value}
-              </p>
-              <p className="font-body text-xs text-[#6E685F] leading-relaxed">
+              </dd>
+              <dd className="font-body text-xs text-[#4A453D] leading-relaxed">
                 {fact.detail}
-              </p>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

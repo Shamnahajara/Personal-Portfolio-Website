@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { PROFILE, PROJECTS, ProjectItem } from '../data/portfolio';
-import { SunflowerDecor, SunflowerMini } from '../components/Sunflower';
-import { ArrowRightIcon } from '../components/Icons';
+import { formatDisplayUrl, PROFILE, PROJECTS, ProjectItem } from '../data/portfolio';
+import { ArrowRightIcon, CloseIcon, ExternalLinkIcon } from '../components/Icons';
 
 interface CaseStudyProps {
   projectId: string;
@@ -20,135 +19,127 @@ function CaseStudyContent({
   onTabChange: (tab: ModalTab) => void;
 }) {
   const detailSections = [
-    { label: 'The Problem', content: project.problem },
-    { label: 'My Ownership & Role', content: project.role },
-    { label: 'Key Engineering Challenge', content: project.challenge },
+    { label: 'The problem', content: project.problem },
+    { label: 'Ownership & role', content: project.role },
+    { label: 'Key engineering challenge', content: project.challenge },
     { label: 'Outcome', content: project.outcome },
   ];
 
   return (
-    <div className="relative">
-      {/* Hero band */}
-      <div
-        className="relative overflow-hidden px-7 py-9 sm:px-10 sm:py-11"
-        style={{ background: project.bgColor }}
-      >
-        <div className="absolute right-0 top-0 opacity-15 pointer-events-none">
-          <SunflowerDecor size={200} />
-        </div>
-
-        <div className="relative z-10 max-w-xl pr-8">
-          <p className="font-mono-ui text-[11px] tracking-[0.16em] uppercase text-[#5C3E18] mb-2">
-            {project.tagline} · Case Study
+    <div>
+      <div className="px-6 py-8 sm:px-8 bg-[#F3EEE4] border-b border-[rgba(28,27,24,0.1)]">
+        <div className="max-w-xl pr-10">
+          <p className="font-mono-ui text-xs text-[#7A5010] mb-2">
+            {project.tagline} · Case study
           </p>
           <h2
             id="case-study-title"
-            className="font-display font-extrabold text-2xl sm:text-4xl text-[#1C1B18] tracking-tight leading-tight"
+            className="font-display font-medium text-2xl sm:text-3xl text-[#1C1B18] tracking-tight leading-tight"
           >
             {project.name}
           </h2>
         </div>
 
-        {/* Interactive modal tabs */}
-        <div className="relative z-10 flex flex-wrap gap-2 mt-6" role="tablist" aria-label="Case study view">
-          {[
-            { id: 'overview' as const, label: 'Case Study Overview' },
-            { id: 'architecture' as const, label: 'Architecture & Backend Flow' },
-          ].map((tab) => {
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => onTabChange(tab.id)}
-                className="px-4 py-1.5 rounded-full font-mono-ui text-xs transition-colors cursor-pointer border"
-                style={{
-                  background: active ? '#1C1B18' : 'rgba(255,255,255,0.75)',
-                  color: active ? '#FAF7F2' : '#3A3835',
-                  borderColor: active ? '#1C1B18' : 'rgba(28,27,24,0.14)',
-                }}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center justify-between gap-4 mt-6">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Case study view">
+            {[
+              { id: 'overview' as const, label: 'Overview' },
+              { id: 'architecture' as const, label: 'Architecture & flow' },
+            ].map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => onTabChange(tab.id)}
+                  className="h-9 px-4 rounded-lg font-body font-medium text-sm transition-[background-color,color,border-color] duration-150 cursor-pointer border"
+                  style={{
+                    background: active ? '#1C1B18' : '#FAF7F2',
+                    color: active ? '#FAF7F2' : '#4A453D',
+                    borderColor: active ? '#1C1B18' : 'rgba(28, 27, 24, 0.14)',
+                  }}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-mono-ui text-xs text-[#4A453D] hover:text-[#1C1B18] transition-colors"
+            >
+              <span>{formatDisplayUrl(project.liveUrl)}</span>
+              <ExternalLinkIcon />
+            </a>
+          )}
         </div>
       </div>
 
-      {/* Body */}
-      <div className="p-7 sm:p-10">
+      <div className="p-6 sm:p-8 space-y-8">
         {activeTab === 'overview' ? (
           <>
-            <div className="mb-8 pb-8 border-b border-[rgba(180,174,164,0.28)]">
-              <p className="font-mono-ui text-[10px] tracking-[0.15em] text-[#6E685F] uppercase mb-2">
-                Overview
-              </p>
-              <p className="font-body text-base text-[#3A3835] leading-relaxed">
-                {project.description}
-              </p>
-            </div>
+            <p className="font-body text-base text-[#4A453D] leading-relaxed pb-6 border-b border-[rgba(28,27,24,0.1)]">
+              {project.description}
+            </p>
 
-            <div className="grid sm:grid-cols-2 gap-5 mb-8">
+            <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-6">
               {detailSections.map((sec) => (
-                <div
-                  key={sec.label}
-                  className="p-5 rounded-sm bg-[#F5EFE3] border border-[rgba(180,174,164,0.32)]"
-                >
-                  <div className="flex items-center gap-2 mb-2.5">
-                    <SunflowerMini size={13} />
-                    <p className="font-mono-ui text-[10px] tracking-[0.14em] text-[#6E685F] uppercase">
-                      {sec.label}
-                    </p>
-                  </div>
-                  <p className="font-body text-sm text-[#3A3835] leading-relaxed">
+                <div key={sec.label} className="pt-4 border-t border-[rgba(28,27,24,0.1)]">
+                  <dt className="font-mono-ui text-xs text-[#7A5010] mb-1.5">
+                    {sec.label}
+                  </dt>
+                  <dd className="font-body text-sm text-[#4A453D] leading-relaxed">
                     {sec.content}
-                  </p>
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </>
         ) : (
-          <div className="space-y-8 mb-8">
-            <div>
-              <p className="font-mono-ui text-[10px] tracking-[0.15em] text-[#6E685F] uppercase mb-4">
-                Request &amp; Data Pipeline
-              </p>
-              <div className="grid sm:grid-cols-2 gap-4">
-                {project.architectureFlow.map((node) => (
-                  <div
-                    key={node.step}
-                    className="p-5 rounded-sm bg-[#F5EFE3] border border-[rgba(180,174,164,0.32)]"
+          <div className="space-y-8">
+            <ol className="relative space-y-5">
+              <span
+                className="absolute left-[7px] top-2 bottom-2 w-px bg-[rgba(28,27,24,0.16)]"
+                aria-hidden="true"
+              />
+              {project.architectureFlow.map((node) => (
+                <li key={node.step} className="relative pl-7">
+                  <span
+                    className="absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full bg-[#FAF7F2] border border-[#C79210] flex items-center justify-center"
+                    aria-hidden="true"
                   >
-                    <div className="flex items-center gap-2 mb-2">
-                      <span
-                        className="font-mono-ui text-xs font-medium px-2 py-0.5 rounded bg-white border border-[rgba(180,174,164,0.3)]"
-                        style={{ color: '#5C3E18' }}
-                      >
-                        {node.step}
-                      </span>
-                      <h3 className="font-display font-semibold text-base text-[#1C1B18]">
-                        {node.layer}
-                      </h3>
-                    </div>
-                    <p className="font-body text-sm text-[#3A3835] leading-relaxed">
-                      {node.detail}
-                    </p>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C79210]" />
+                  </span>
+                  <div className="flex items-baseline gap-2 mb-0.5">
+                    <span className="font-mono-ui text-xs text-[#7A5010] shrink-0">
+                      {node.step}
+                    </span>
+                    <h3 className="font-body font-medium text-sm text-[#1C1B18]">
+                      {node.layer}
+                    </h3>
                   </div>
-                ))}
-              </div>
-            </div>
+                  <p className="font-body text-sm text-[#4A453D] leading-relaxed">
+                    {node.detail}
+                  </p>
+                </li>
+              ))}
+            </ol>
 
-            <div className="p-6 rounded-sm bg-[#1C1B18] text-[#FAF7F2]">
-              <p className="font-mono-ui text-[10px] tracking-[0.15em] text-[#EDB82A] uppercase mb-3">
-                Key Engineering Decisions
+            <div className="p-6 rounded-xl bg-[#161513] text-[#EFE9DE]">
+              <p className="font-mono-ui text-xs text-[#E8B838] mb-3">
+                Key engineering decisions
               </p>
-              <ul className="space-y-2.5">
+              <ul className="space-y-3">
                 {project.engineeringDecisions.map((decision) => (
                   <li key={decision} className="flex items-start gap-3">
-                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#EDB82A] shrink-0" aria-hidden="true" />
-                    <span className="font-body text-sm text-[#E5DFD5] leading-relaxed">{decision}</span>
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#E8B838] shrink-0" aria-hidden="true" />
+                    <span className="font-body text-sm text-[#B5ADA2] leading-relaxed">{decision}</span>
                   </li>
                 ))}
               </ul>
@@ -156,36 +147,24 @@ function CaseStudyContent({
           </div>
         )}
 
-        {/* Tech stack */}
-        <div className="mb-8">
-          <p className="font-mono-ui text-[10px] tracking-[0.15em] text-[#6E685F] uppercase mb-3">
-            Technology Stack
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {project.tech.map((tech) => (
-              <span key={tech} className="skill-chip">
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
+        <p className="font-mono-ui text-xs text-[#6B655C] pt-4 border-t border-[rgba(28,27,24,0.1)] leading-relaxed">
+          Stack: {project.tech.join(' · ')}
+        </p>
 
-        {/* CTA */}
-        <div
-          className="p-7 rounded-sm text-center"
-          style={{ background: project.bgColor, border: `1px solid ${project.accentColor}40` }}
-        >
-          <p className="font-display font-semibold text-lg text-[#1C1B18] mb-1">
-            Hiring for a backend-heavy full-stack role?
-          </p>
-          <p className="font-body text-sm text-[#5A5450] mb-5">
-            Happy to walk through the architecture, trade-offs, and code standards on a technical call.
-          </p>
+        <div className="p-6 rounded-xl bg-[#F3EEE4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="font-display font-medium text-lg text-[#1C1B18] mb-1">
+              Hiring for a backend-heavy full-stack role?
+            </p>
+            <p className="font-body text-sm text-[#4A453D]">
+              Happy to walk through the architecture and trade-offs on a call.
+            </p>
+          </div>
           <a
             href={`mailto:${PROFILE.email}?subject=Discussion%20regarding%20${encodeURIComponent(project.name)}`}
-            className="btn btn-dark"
+            className="btn btn-primary shrink-0"
           >
-            Email Shamna
+            <span>Email Shamna</span>
             <ArrowRightIcon />
           </a>
         </div>
@@ -223,8 +202,8 @@ export function CaseStudyModal({ projectId, onClose }: CaseStudyProps) {
 
   return (
     <div
-      className="modal-backdrop fixed inset-0 z-50 flex items-start justify-center overflow-y-auto no-scroll"
-      style={{ background: 'rgba(28,27,24,0.72)', backdropFilter: 'blur(6px)', padding: '2rem 1rem' }}
+      className="modal-backdrop fixed inset-0 z-50 flex items-start justify-center overflow-y-auto no-scroll p-4 sm:p-8"
+      style={{ background: 'rgba(22, 21, 19, 0.72)' }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -232,17 +211,18 @@ export function CaseStudyModal({ projectId, onClose }: CaseStudyProps) {
       aria-modal="true"
       aria-labelledby="case-study-title"
     >
-      <div className="modal-panel relative w-full max-w-3xl rounded-sm overflow-hidden shadow-2xl bg-[#FAF7F2]">
+      <div
+        className="modal-panel relative w-full max-w-3xl rounded-2xl overflow-hidden bg-[#FAF7F2] border border-[rgba(28,27,24,0.1)]"
+        style={{ boxShadow: '0 8px 24px rgba(22, 21, 19, 0.16)' }}
+      >
         <button
           ref={closeButtonRef}
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full flex items-center justify-center bg-[rgba(28,27,24,0.1)] hover:bg-[rgba(28,27,24,0.18)] text-[#1C1B18] transition-colors cursor-pointer"
+          className="absolute top-5 right-5 z-20 w-9 h-9 rounded-lg flex items-center justify-center bg-[#FAF7F2] border border-[rgba(28,27,24,0.14)] hover:bg-[#EFE9DF] text-[#1C1B18] transition-colors cursor-pointer"
           aria-label="Close case study"
         >
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
+          <CloseIcon size={16} />
         </button>
 
         <CaseStudyContent
